@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>test — Computer Science &amp; Engineering Portfolio</title>
+  <meta
+    name="description"
+    content="Personal portfolio oftest, B.E. Computer Science &amp; Engineering student. Explore projects, technical skills, achievements, and verified document vault."
+  />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Google Identity Services (used as fallback to refresh Drive OAuth token if needed) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <!-- Background decorative subtle grid -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       STICKY NAVBAR
+       ===================================================================== -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">Test</span><span class="brand-accent">.dev</span></span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#education-skills" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#achievements" class="nav-link">Achievements</a></li>
+          <li><a href="#vault" class="nav-link">Document Vault</a></li>
+        </ul>
+
+        <!-- Dynamic Auth Status Badge (visible when signed in) -->
+        <div class="auth-status hidden" id="auth-status-badge" aria-live="polite">
+          <img
+            id="auth-user-avatar"
+            class="auth-avatar hidden"
+            src=""
+            alt=""
+            referrerpolicy="no-referrer"
+          />
+          <div class="auth-meta">
+            <span id="auth-user-name" class="auth-name">User</span>
+            <span id="auth-role-pill" class="auth-role-pill">Viewer</span>
+          </div>
+          <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">
+            Logout
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO SECTION
+         ===================================================================== -->
+    <section class="hero section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span>B.E. Computer Science &amp; Engineering &bull; Open to Opportunities</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I&rsquo;m <span class="gradient-text">test</span>.<br />
+            Engineering reliable software &amp; connected systems.
+          </h1>
+
+          <p class="hero-bio">
+            Computer Science &amp; Engineering undergraduate passionate about full-stack
+            web architecture, cloud-native systems, and Edge IoT hardware. I build clean,
+            accessible software backed by thoughtful engineering and measurable impact.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <button type="button" id="hero-view-resume-btn" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              <span>View Resume</span>
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-value">B.E. CSE</span>
+              <span class="metric-label">Undergraduate Track</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">Full-Stack &amp; IoT</span>
+              <span class="metric-label">Core Focus</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">Verified Vault</span>
+              <span class="metric-label">Public Preview Docs</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Developer Profile Summary">
+          <div class="terminal-bar">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="terminal-title">profile.config.json</span>
+          </div>
+          <pre class="terminal-code"><code>{
+  "name": "test",
+  "degree": "B.E. Computer Science &amp; Engineering",
+  "focus": [
+    "Full-Stack Web Systems",
+    "Cloud &amp; Serverless APIs",
+    "Embedded Systems &amp; IoT",
+    "Human-Centered UI/UX"
+  ],
+  "status": "Building &amp; Learning",
+  "vault": "Google Drive + Firestore"
+}</code></pre>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         EDUCATION & TECHNICAL SKILLS
+         ===================================================================== -->
+    <section class="section" id="education-skills">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Background &amp; Capabilities</span>
+            <h2 class="section-title">Education &amp; Technical Skills</h2>
+          </div>
+        </div>
+
+        <div class="edu-skills-layout">
+          <!-- Education Timeline Card -->
+          <div class="card edu-card">
+            <div class="card-badge-row">
+              <span class="pill pill-accent">Education</span>
+              <span class="mono-muted">2022 &mdash; 2026</span>
+            </div>
+
+            <div class="timeline">
+              <article class="timeline-item">
+                <div class="timeline-marker" aria-hidden="true"></div>
+                <div class="timeline-content">
+                  <h3>B.E. in Computer Science &amp; Engineering</h3>
+                  <p class="timeline-org">Institute of Engineering &amp; Technology</p>
+                  <p class="timeline-desc">
+                    Focused on software engineering, distributed systems, database
+                    internals, and embedded computing. Active contributor to campus
+                    robotics &amp; open-source developer communities.
+                  </p>
+                  <div class="coursework-tags">
+                    <span class="tag">Data Structures &amp; Algorithms</span>
+                    <span class="tag">Operating Systems</span>
+                    <span class="tag">DBMS</span>
+                    <span class="tag">Computer Networks</span>
+                    <span class="tag">Embedded IoT</span>
+                    <span class="tag">Software Design</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <div class="timeline-marker timeline-marker-muted" aria-hidden="true"></div>
+                <div class="timeline-content">
+                  <h3>Higher Secondary (Physics, Chemistry, Mathematics)</h3>
+                  <p class="timeline-org">Senior Secondary Academy &bull; 2020 &mdash; 2022</p>
+                  <p class="timeline-desc">
+                    Completed foundational STEM coursework with Distinction in Computer
+                    Science and Mathematics.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Categorized Technical Skills -->
+          <div class="skills-grid" id="skills">
+            <article class="card skill-category">
+              <div class="skill-header">
+                <span class="skill-icon" aria-hidden="true">&lt;/&gt;</span>
+                <h3>Frontend</h3>
+              </div>
+              <div class="badge-group">
+                <span class="skill-badge">HTML5</span>
+                <span class="skill-badge">CSS3 / Grid / Flexbox</span>
+                <span class="skill-badge">JavaScript (ES6+)</span>
+                <span class="skill-badge">React</span>
+                <span class="skill-badge">TypeScript</span>
+                <span class="skill-badge">Responsive UI</span>
+              </div>
+            </article>
+
+            <article class="card skill-category">
+              <div class="skill-header">
+                <span class="skill-icon" aria-hidden="true">{ }</span>
+                <h3>Backend &amp; Databases</h3>
+              </div>
+              <div class="badge-group">
+                <span class="skill-badge">Node.js</span>
+                <span class="skill-badge">Python</span>
+                <span class="skill-badge">RESTful APIs</span>
+                <span class="skill-badge">Firebase Auth &amp; Firestore</span>
+                <span class="skill-badge">PostgreSQL</span>
+                <span class="skill-badge">OAuth 2.0</span>
+              </div>
+            </article>
+
+            <article class="card skill-category">
+              <div class="skill-header">
+                <span class="skill-icon" aria-hidden="true">&#9881;</span>
+                <h3>Embedded Systems &amp; IoT</h3>
+              </div>
+              <div class="badge-group">
+                <span class="skill-badge">ESP32 / ESP8266</span>
+                <span class="skill-badge">Arduino</span>
+                <span class="skill-badge">C / C++</span>
+                <span class="skill-badge">MQTT Protocol</span>
+                <span class="skill-badge">Raspberry Pi</span>
+                <span class="skill-badge">Sensor Telemetry</span>
+              </div>
+            </article>
+
+            <article class="card skill-category">
+              <div class="skill-header">
+                <span class="skill-icon" aria-hidden="true">&#9670;</span>
+                <h3>UI/UX Design</h3>
+              </div>
+              <div class="badge-group">
+                <span class="skill-badge">Figma</span>
+                <span class="skill-badge">Design Systems</span>
+                <span class="skill-badge">Wireframing</span>
+                <span class="skill-badge">Prototyping</span>
+                <span class="skill-badge">Accessibility (WCAG)</span>
+                <span class="skill-badge">User Flows</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PROJECTS GRID (Dynamic Firestore + 3 Sample Fallback Projects)
+         ===================================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Selected Engineering Work</span>
+            <h2 class="section-title">Featured Projects</h2>
+          </div>
+
+          <div class="section-actions owner-only hidden">
+            <button type="button" id="open-add-project-btn" class="btn btn-primary">
+              + Add Project
+            </button>
+          </div>
+        </div>
+
+        <div id="projects-status-banner" class="info-banner hidden" role="status"></div>
+
+        <div id="projects-grid" class="projects-grid" aria-live="polite">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ACHIEVEMENTS & CERTIFICATIONS
+         ===================================================================== -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Milestones &amp; Recognition</span>
+            <h2 class="section-title">Achievements &amp; Certifications</h2>
+          </div>
+
+          <div class="section-actions owner-only hidden">
+            <button type="button" id="open-add-achievement-btn" class="btn btn-primary">
+              + Add Achievement
+            </button>
+          </div>
+        </div>
+
+        <div id="achievements-list" class="achievements-grid" aria-live="polite">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         DOCUMENT VAULT (Public Preview, Gated Download, Owner Drive Upload)
+         ===================================================================== -->
+    <section class="section" id="vault">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Verified Credentials &amp; Reports</span>
+            <h2 class="section-title">Document Vault</h2>
+            <p class="section-subtitle">
+              Anyone can preview documents directly in the browser. Downloading files requires quick Google Sign-In verification.
+            </p>
+          </div>
+        </div>
+
+        <!-- Owner-only Google Drive Upload Panel -->
+        <section
+          id="owner-upload-panel"
+          class="card upload-panel owner-only hidden"
+          aria-labelledby="upload-panel-heading"
+        >
+          <div class="upload-panel-header">
+            <div>
+              <span class="pill pill-owner">Owner Control</span>
+              <h3 id="upload-panel-heading">Upload Document to Google Drive</h3>
+              <p class="upload-panel-sub">
+                Files upload directly to your Google Drive folder with public preview enabled, and metadata is indexed in Firestore.
+              </p>
+            </div>
+          </div>
+
+          <form id="upload-document-form" class="upload-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="doc-title">Document Title</label>
+                <input
+                  type="text"
+                  id="doc-title"
+                  name="title"
+                  placeholder="e.g., Software Engineering Resume 2026"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="doc-category">Category</label>
+                <select id="doc-category" name="category" required>
+                  <option value="Resume">Resume</option>
+                  <option value="Certificate">Certificate</option>
+                  <option value="Marksheet">Marksheet</option>
+                  <option value="Project Report">Project Report</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="doc-file">Document File (PDF or Image, max 25 MB)</label>
+              <div class="file-dropzone" id="file-dropzone">
+                <input
+                  type="file"
+                  id="doc-file"
+                  name="file"
+                  accept=".pdf,image/png,image/jpeg,image/webp"
+                  required
+                />
+                <div class="dropzone-content">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <p id="selected-file-label">
+                    Click to choose a PDF or image, or drag and drop here
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upload Progress Bar -->
+            <div id="upload-progress-wrap" class="upload-progress hidden" aria-live="polite">
+              <div class="progress-meta">
+                <span id="upload-progress-status">Uploading to Google Drive...</span>
+                <span id="upload-progress-percent" class="mono-muted">0%</span>
+              </div>
+              <div class="progress-track">
+                <div id="upload-progress-bar" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="upload-doc-btn" class="btn btn-primary">
+                Upload to Drive &amp; Publish
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Category Filter Tabs -->
+        <div class="vault-tabs" role="tablist" aria-label="Document categories">
+          <button type="button" class="vault-tab active" role="tab" aria-selected="true" data-filter="All">
+            All
+          </button>
+          <button type="button" class="vault-tab" role="tab" aria-selected="false" data-filter="Resume">
+            Resume
+          </button>
+          <button type="button" class="vault-tab" role="tab" aria-selected="false" data-filter="Certificate">
+            Certificates
+          </button>
+          <button type="button" class="vault-tab" role="tab" aria-selected="false" data-filter="Marksheet">
+            Marksheets
+          </button>
+          <button type="button" class="vault-tab" role="tab" aria-selected="false" data-filter="Project Report">
+            Project Reports
+          </button>
+        </div>
+
+        <div id="documents-grid" class="documents-grid" aria-live="polite">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">Test<span class="brand-accent">.dev</span></span>
+        <p class="footer-note">
+          Built with semantic HTML5, CSS3 &amp; Vanilla ES Modules. Hosted with zero build tools.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="mailto:test@example.com" class="footer-link" aria-label="Email">
+          Email
+        </a>
+        <a
+          href="https://github.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+          aria-label="GitHub"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://linkedin.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+          aria-label="LinkedIn"
+        >
+          LinkedIn
+        </a>
+        <button type="button" id="owner-login-btn" class="owner-login-trigger">
+          Owner Login
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODALS
+       ===================================================================== -->
+
+  <!-- 1. Document Preview Modal (Public, No Login Required) -->
+  <div
+    class="modal-backdrop hidden"
+    id="preview-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="preview-modal-title"
+  >
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="preview-modal-category" class="pill pill-accent">Document</span>
+          <h3 id="preview-modal-title">Document Preview</h3>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" id="preview-modal-download-btn" class="btn btn-primary btn-sm">
+            Download
+          </button>
+          <button
+            type="button"
+            class="modal-close"
+            data-close-modal="preview-modal"
+            aria-label="Close preview"
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body preview-body">
+        <div id="preview-loader" class="preview-loader">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading embedded Google Drive preview...</p>
+        </div>
+        <iframe
+          id="preview-iframe"
+          class="preview-iframe"
+          title="Document Preview"
+          allow="autoplay"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Download Gate Modal (Requires Google Sign-In before unlocking download) -->
+  <div
+    class="modal-backdrop hidden"
+    id="download-gate-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="gate-modal-title"
+  >
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="gate-modal-title">Sign in to Download</h3>
+        <button
+          type="button"
+          class="modal-close"
+          data-close-modal="download-gate-modal"
+          aria-label="Close dialog"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="gate-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <p class="gate-text">
+          Previews are public for everyone. To download
+          <strong id="gate-doc-name">this document</strong>, please verify your identity with Google Sign-In.
+        </p>
+        <p class="gate-subtext">
+          Only basic profile verification is requested &mdash; your download starts automatically once signed in.
+        </p>
+
+        <div class="gate-actions">
+          <button type="button" id="gate-google-signin-btn" class="btn btn-primary btn-full">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-ghost btn-full"
+            data-close-modal="download-gate-modal"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Add Project Modal (Owner Only) -->
+  <div
+    class="modal-backdrop hidden"
+    id="add-project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="add-project-title"
+  >
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <h3 id="add-project-title">Add New Project</h3>
+        <button
+          type="button"
+          class="modal-close"
+          data-close-modal="add-project-modal"
+          aria-label="Close modal"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form id="add-project-form" class="modal-body modal-form">
+        <div class="form-group">
+          <label for="project-title">Project Title</label>
+          <input type="text" id="project-title" required placeholder="e.g., Distributed Telemetry Broker" />
+        </div>
+
+        <div class="form-group">
+          <label for="project-desc">Description</label>
+          <textarea
+            id="project-desc"
+            rows="3"
+            required
+            placeholder="Describe the architecture, problem solved, and impact..."
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="project-tags">Tech Stack Tags (comma-separated)</label>
+          <input
+            type="text"
+            id="project-tags"
+            required
+            placeholder="React, Node.js, MQTT, PostgreSQL"
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="project-github">GitHub URL</label>
+            <input type="url" id="project-github" placeholder="https://github.com/username/repo" />
+          </div>
+
+          <div class="form-group">
+            <label for="project-demo">Live Demo URL</label>
+            <input type="url" id="project-demo" placeholder="https://demo.example.com" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="project-thumb">Thumbnail Image URL (optional)</label>
+          <input type="url" id="project-thumb" placeholder="https://example.com/preview.png" />
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="add-project-modal">
+            Cancel
+          </button>
+          <button type="submit" id="save-project-btn" class="btn btn-primary">
+            Save Project
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Add Achievement Modal (Owner Only) -->
+  <div
+    class="modal-backdrop hidden"
+    id="add-achievement-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="add-achievement-title"
+  >
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <h3 id="add-achievement-title">Add Achievement / Certification</h3>
+        <button
+          type="button"
+          class="modal-close"
+          data-close-modal="add-achievement-modal"
+          aria-label="Close modal"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form id="add-achievement-form" class="modal-body modal-form">
+        <div class="form-group">
+          <label for="achievement-title">Title</label>
+          <input
+            type="text"
+            id="achievement-title"
+            required
+            placeholder="e.g., Smart India Hackathon Finalist"
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="achievement-issuer">Issuer / Event</label>
+            <input
+              type="text"
+              id="achievement-issuer"
+              required
+              placeholder="e.g., Ministry of Education / IEEE"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="achievement-date">Date</label>
+            <input
+              type="text"
+              id="achievement-date"
+              required
+              placeholder="e.g., Nov 2025"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="achievement-desc">Description</label>
+          <textarea
+            id="achievement-desc"
+            rows="3"
+            required
+            placeholder="Brief summary of the achievement or certification scope..."
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="add-achievement-modal">
+            Cancel
+          </button>
+          <button type="submit" id="save-achievement-btn" class="btn btn-primary">
+            Save Achievement
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Application Entry Point (ES Module) -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
